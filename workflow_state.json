@@ -1,0 +1,118 @@
+{
+  "app_name": "Roadmap Autopilot",
+  "pattern": "hybrid_manager_subagent_plus_independent",
+  "agents": {
+    "roadmap_coordinator": {
+      "agent_id": "69988a865d2326ad4d26cb63",
+      "name": "Roadmap Coordinator",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "managed_agents": [
+        "69988a6c83c6cf5f620271b1",
+        "69988a6d83c6cf5f620271b3",
+        "69988a6e5c09fa7c2b5b2c5f"
+      ],
+      "tools": [],
+      "file_output": false,
+      "response_schema_file": "response_schemas/roadmap_coordinator_response.json"
+    },
+    "teams_feedback_agent": {
+      "agent_id": "69988a6c83c6cf5f620271b1",
+      "name": "Teams Feedback Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "parent_agent": "69988a865d2326ad4d26cb63",
+      "tools": [
+        {
+          "tool_name": "MICROSOFT_TEAMS",
+          "tool_source": "composio",
+          "actions": ["MICROSOFT_TEAMS_LIST_MESSAGES"]
+        }
+      ],
+      "file_output": false,
+      "response_schema_file": "response_schemas/teams_feedback_agent_response.json"
+    },
+    "gmail_feedback_agent": {
+      "agent_id": "69988a6d83c6cf5f620271b3",
+      "name": "Gmail Feedback Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "parent_agent": "69988a865d2326ad4d26cb63",
+      "tools": [
+        {
+          "tool_name": "GMAIL",
+          "tool_source": "composio",
+          "actions": ["GMAIL_FETCH_EMAILS"]
+        }
+      ],
+      "file_output": false,
+      "response_schema_file": "response_schemas/gmail_feedback_agent_response.json"
+    },
+    "calendar_feedback_agent": {
+      "agent_id": "69988a6e5c09fa7c2b5b2c5f",
+      "name": "Calendar Feedback Agent",
+      "type": "sub_agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "parent_agent": "69988a865d2326ad4d26cb63",
+      "tools": [
+        {
+          "tool_name": "GOOGLE_CALENDAR",
+          "tool_source": "composio",
+          "actions": ["GOOGLE_CALENDAR_FIND_EVENT"]
+        }
+      ],
+      "file_output": false,
+      "response_schema_file": "response_schemas/calendar_feedback_agent_response.json"
+    },
+    "distribution_agent": {
+      "agent_id": "69988a99bf6ce2c35b435a43",
+      "name": "Distribution Agent",
+      "type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "tools": [
+        {
+          "tool_name": "GMAIL",
+          "tool_source": "composio",
+          "actions": ["GMAIL_SEND_EMAIL"]
+        }
+      ],
+      "file_output": true,
+      "response_schema_file": "response_schemas/distribution_agent_response.json"
+    }
+  },
+  "workflow": {
+    "nodes": [
+      {"id": "input_node", "type": "Input", "label": "PM Triggers Roadmap Update"},
+      {"id": "roadmap_coordinator", "type": "Agent", "label": "Roadmap Coordinator (Manager)"},
+      {"id": "teams_feedback_agent", "type": "Agent", "label": "Teams Feedback Agent"},
+      {"id": "gmail_feedback_agent", "type": "Agent", "label": "Gmail Feedback Agent"},
+      {"id": "calendar_feedback_agent", "type": "Agent", "label": "Calendar Feedback Agent"},
+      {"id": "review_node", "type": "Conditional", "label": "PM Reviews & Approves"},
+      {"id": "distribution_agent", "type": "Agent", "label": "Distribution Agent"},
+      {"id": "output_node", "type": "Output", "label": "Delivery Confirmation"}
+    ],
+    "edges": [
+      {"source": "input_node", "target": "roadmap_coordinator"},
+      {"source": "roadmap_coordinator", "target": "teams_feedback_agent"},
+      {"source": "roadmap_coordinator", "target": "gmail_feedback_agent"},
+      {"source": "roadmap_coordinator", "target": "calendar_feedback_agent"},
+      {"source": "teams_feedback_agent", "target": "roadmap_coordinator"},
+      {"source": "gmail_feedback_agent", "target": "roadmap_coordinator"},
+      {"source": "calendar_feedback_agent", "target": "roadmap_coordinator"},
+      {"source": "roadmap_coordinator", "target": "review_node"},
+      {"source": "review_node", "target": "distribution_agent"},
+      {"source": "distribution_agent", "target": "output_node"}
+    ]
+  },
+  "created_at": "2026-02-20"
+}

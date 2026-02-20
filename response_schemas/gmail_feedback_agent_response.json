@@ -1,0 +1,36 @@
+{
+  "agent_name": "Gmail Feedback Agent",
+  "agent_id": "69988a6d83c6cf5f620271b3",
+  "description": "Fetches relevant email threads and stakeholder communications from Gmail for roadmap planning",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_threads": [
+      {
+        "subject": "string",
+        "sender": "string",
+        "summary": "string",
+        "key_feedback": ["string"],
+        "date": "string",
+        "priority_level": "string"
+      }
+    ],
+    "total_emails_analyzed": "number",
+    "collection_period": "string"
+  },
+  "example_response": {
+    "email_threads": [
+      {
+        "subject": "sample string",
+        "sender": "sample string",
+        "summary": "sample string",
+        "key_feedback": ["sample string"],
+        "date": "sample string",
+        "priority_level": "sample string"
+      }
+    ],
+    "total_emails_analyzed": 0,
+    "collection_period": "sample string"
+  }
+}

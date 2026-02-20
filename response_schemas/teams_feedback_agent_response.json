@@ -1,0 +1,36 @@
+{
+  "agent_name": "Teams Feedback Agent",
+  "agent_id": "69988a6c83c6cf5f620271b1",
+  "description": "Pulls discussion threads and feedback from Microsoft Teams channels for roadmap planning",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "channel_discussions": [
+      {
+        "channel": "string",
+        "topic": "string",
+        "summary": "string",
+        "key_points": ["string"],
+        "participants": ["string"],
+        "date": "string"
+      }
+    ],
+    "total_threads_analyzed": "number",
+    "collection_period": "string"
+  },
+  "example_response": {
+    "channel_discussions": [
+      {
+        "channel": "sample string",
+        "topic": "sample string",
+        "summary": "sample string",
+        "key_points": ["sample string"],
+        "participants": ["sample string"],
+        "date": "sample string"
+      }
+    ],
+    "total_threads_analyzed": 0,
+    "collection_period": "sample string"
+  }
+}

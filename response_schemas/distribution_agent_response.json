@@ -1,0 +1,42 @@
+{
+  "agent_name": "Distribution Agent",
+  "agent_id": "69988a99bf6ce2c35b435a43",
+  "description": "Sends approved roadmap update documents to stakeholders via Gmail, generating formatted report files for distribution",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "recipients": [
+      {
+        "email": "string",
+        "name": "string",
+        "delivery_status": "string"
+      }
+    ],
+    "total_sent": "number",
+    "sent_at": "string",
+    "version_distributed": "string"
+  },
+  "example_response": {
+    "status": "sample string",
+    "recipients": [
+      {
+        "email": "sample string",
+        "name": "sample string",
+        "delivery_status": "sample string"
+      }
+    ],
+    "total_sent": 0,
+    "sent_at": "sample string",
+    "version_distributed": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "agent_name": "Roadmap Coordinator",
+  "agent_id": "69988a865d2326ad4d26cb63",
+  "description": "Orchestrates Teams, Gmail, and Calendar feedback agents to compile stakeholder feedback and generate structured roadmap update documents with executive summaries, feature breakdowns, timeline context, and change highlights",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "executive_summary": "string",
+    "features": [
+      {
+        "name": "string",
+        "status": "string",
+        "priority": "string",
+        "description": "string",
+        "stakeholder_feedback": "string",
+        "timeline": "string"
+      }
+    ],
+    "change_highlights": [
+      {
+        "change_type": "string",
+        "description": "string",
+        "source": "string"
+      }
+    ],
+    "timeline_context": "string",
+    "version": "string",
+    "generated_at": "string"
+  },
+  "example_response": {
+    "executive_summary": "sample string",
+    "features": [
+      {
+        "name": "sample string",
+        "status": "sample string",
+        "priority": "sample string",
+        "description": "sample string",
+        "stakeholder_feedback": "sample string",
+        "timeline": "sample string"
+      }
+    ],
+    "change_highlights": [
+      {
+        "change_type": "sample string",
+        "description": "sample string",
+        "source": "sample string"
+      }
+    ],
+    "timeline_context": "sample string",
+    "version": "sample string",
+    "generated_at": "sample string"
+  }
+}

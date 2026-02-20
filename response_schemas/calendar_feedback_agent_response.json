@@ -1,0 +1,36 @@
+{
+  "agent_name": "Calendar Feedback Agent",
+  "agent_id": "69988a6e5c09fa7c2b5b2c5f",
+  "description": "Reviews calendar events, meeting notes, and scheduled discussions from Google Calendar for roadmap planning",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "meetings": [
+      {
+        "title": "string",
+        "date": "string",
+        "attendees": ["string"],
+        "summary": "string",
+        "action_items": ["string"],
+        "roadmap_relevance": "string"
+      }
+    ],
+    "total_meetings_reviewed": "number",
+    "collection_period": "string"
+  },
+  "example_response": {
+    "meetings": [
+      {
+        "title": "sample string",
+        "date": "sample string",
+        "attendees": ["sample string"],
+        "summary": "sample string",
+        "action_items": ["sample string"],
+        "roadmap_relevance": "sample string"
+      }
+    ],
+    "total_meetings_reviewed": 0,
+    "collection_period": "sample string"
+  }
+}
